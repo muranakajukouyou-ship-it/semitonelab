@@ -1,5 +1,5 @@
 /* ============================================================
-   半音ラボ — スタイル v4（Marshall風アンプデザイン）
+   半音ラボ — スタイル v5（Marshall風アンプデザイン＋スマホの改行調整）
    黒のトーレックス地 × 金のパネル × 白い筆記体ロゴ。
    スピーカー部分はグリルクロスの編み目、つまみは黒×金。
    ============================================================ */
@@ -74,7 +74,7 @@
    .app {
      max-width: 660px;
      margin: 0 auto;
-     padding: 36px 16px 56px;
+     padding: 56px 16px 56px;
    }
    
    /* ---------- ヘッダー（アンプのフロント） ---------- */
@@ -110,6 +110,8 @@
      font-size: 0.88rem;
      letter-spacing: 0.05em;
      line-height: 1.7;
+     word-break: auto-phrase;
+     text-wrap: balance;
    }
    
    /* ---------- モード切替（金のパネル＋黒いつまみ） ---------- */
@@ -137,6 +139,8 @@
    .tab {
      position: relative;
      flex: 1;
+     min-width: 0;
+     white-space: nowrap;
      max-width: 180px;
      padding: 11px 8px 11px 20px; /* 左はランプの分 */
      border-radius: 8px;
@@ -207,10 +211,13 @@
      color: var(--muted);
      font-size: 0.88rem;
      line-height: 1.8;
+     word-break: auto-phrase;
+     text-wrap: balance;
    }
    
    /* ---------- ボタン ---------- */
    .primary-btn {
+     white-space: nowrap;
      padding: 12px 38px;
      border: 1px solid #5e4a10;
      border-radius: 8px;
@@ -235,6 +242,7 @@
    }
    
    .ghost-btn {
+     white-space: nowrap;
      padding: 8px 14px;
      border-radius: 999px;
      border: 1px solid #57503e;
@@ -261,6 +269,7 @@
    .choice-btn {
      flex: 1 1 auto;
      max-width: 200px;
+     word-break: keep-all;
      padding: 14px 18px;
      border-radius: 10px;
      border: 1px solid #000;
@@ -294,12 +303,17 @@
      font-size: 0.9rem;
    }
    
+   .status-row > span {
+     white-space: nowrap;
+   }
+   
    .feedback {
      min-height: 1.6em;
      margin: 18px 0;
      font-size: 1.05rem;
      font-weight: 600;
      line-height: 1.6;
+     word-break: auto-phrase;
      opacity: 0;
      transition: opacity 0.2s ease;
    }
@@ -531,6 +545,7 @@
    .stat-label {
      font-size: 0.72rem;
      color: var(--muted);
+     white-space: nowrap;
    }
    
    .tendency {
@@ -538,6 +553,7 @@
      max-width: 30em;
      font-size: 0.92rem;
      line-height: 1.8;
+     word-break: auto-phrase;
    }
    
    /* ---------- フッター ---------- */
@@ -554,7 +570,8 @@
       ============================================================ */
    @media (max-width: 600px) {
      .app {
-       padding: 26px 12px 40px;
+       /* 上に上がりすぎ対策：スマホでは上の余白をしっかり取る */
+       padding: 72px 12px 40px;
      }
    
      .app-header {
@@ -576,18 +593,19 @@
      }
    
      .mode-tabs {
-       gap: 7px;
-       padding: 9px;
+       gap: 6px;
+       padding: 8px;
        margin-bottom: 16px;
      }
    
      .tab {
-       font-size: 0.84rem;
-       padding: 10px 4px 10px 16px;
+       font-size: 0.79rem;
+       letter-spacing: 0;
+       padding: 10px 3px 10px 15px;
      }
    
      .tab::before {
-       left: 7px;
+       left: 6px;
        width: 6px;
        height: 6px;
      }
@@ -615,8 +633,13 @@
      }
    
      .choice-btn {
-       padding: 14px 10px;
-       font-size: 0.95rem;
+       padding: 13px 6px;
+       font-size: 0.92rem;
+     }
+   
+     /* 頭の中チェックの自己申告ボタンは2×2にそろえる */
+     .inner-choices .choice-btn {
+       flex: 1 1 42%;
      }
    
      .status-row {
